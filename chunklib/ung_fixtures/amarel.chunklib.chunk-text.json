@@ -1,0 +1,111 @@
+[
+  {
+    "inputs": {
+      "text": "Retrieval quality depends on chunk boundaries. A chunk that splits a sentence in half embeds poorly and retrieves worse.\n\nToken budgets matter too. Most embedding models truncate silently past their context window, so oversized chunks lose their tails.\n\nOverlap is the usual mitigation. Repeating a little trailing context at the start of the next chunk keeps straddling facts findable.\n\nFinally, code is not prose. Splitting a function across two chunks leaves neither half meaningful, so structural boundaries win there."
+    },
+    "parameters": {
+      "max_tokens": 40
+    },
+    "expect": [
+      {
+        "text": "Retrieval quality depends on chunk boundaries. A chunk that splits a sentence in half embeds poorly and retrieves worse.",
+        "index": 0,
+        "tokens": 30,
+        "start": 0,
+        "end": 120
+      },
+      {
+        "text": "Token budgets matter too. Most embedding models truncate silently past their context window, so oversized chunks lose their tails.",
+        "index": 1,
+        "tokens": 32,
+        "start": 122,
+        "end": 252
+      },
+      {
+        "text": "Overlap is the usual mitigation. Repeating a little trailing context at the start of the next chunk keeps straddling facts findable.",
+        "index": 2,
+        "tokens": 33,
+        "start": 254,
+        "end": 386
+      },
+      {
+        "text": "Finally, code is not prose. Splitting a function across two chunks leaves neither half meaningful, so structural boundaries win there.",
+        "index": 3,
+        "tokens": 33,
+        "start": 388,
+        "end": 522
+      }
+    ]
+  },
+  {
+    "inputs": {
+      "text": "Retrieval quality depends on chunk boundaries. A chunk that splits a sentence in half embeds poorly and retrieves worse.\n\nToken budgets matter too. Most embedding models truncate silently past their context window, so oversized chunks lose their tails.\n\nOverlap is the usual mitigation. Repeating a little trailing context at the start of the next chunk keeps straddling facts findable.\n\nFinally, code is not prose. Splitting a function across two chunks leaves neither half meaningful, so structural boundaries win there."
+    },
+    "parameters": {
+      "max_tokens": 40,
+      "overlap": 8
+    },
+    "expect": [
+      {
+        "text": "Retrieval quality depends on chunk boundaries. A chunk that splits a sentence in half embeds poorly and retrieves worse.",
+        "index": 0,
+        "tokens": 30,
+        "start": 0,
+        "end": 120
+      },
+      {
+        "text": "embeds poorly and retrieves worse.\n\nToken budgets matter too. Most embedding models truncate silently past their context window, so oversized chunks lose their tails.",
+        "index": 1,
+        "tokens": 41,
+        "start": 122,
+        "end": 252
+      },
+      {
+        "text": "oversized chunks lose their tails.\n\nOverlap is the usual mitigation. Repeating a little trailing context at the start of the next chunk keeps straddling facts findable.",
+        "index": 2,
+        "tokens": 42,
+        "start": 254,
+        "end": 386
+      },
+      {
+        "text": "keeps straddling facts findable.\n\nFinally, code is not prose. Splitting a function across two chunks leaves neither half meaningful, so structural boundaries win there.",
+        "index": 3,
+        "tokens": 42,
+        "start": 388,
+        "end": 522
+      }
+    ]
+  },
+  {
+    "inputs": {
+      "text": "One. Two two. Three three three. Four four four four."
+    },
+    "parameters": {
+      "by": "sentence",
+      "max_tokens": 6
+    },
+    "expect": [
+      {
+        "text": "One. Two two.",
+        "index": 0,
+        "tokens": 3,
+        "start": 0,
+        "end": 13
+      },
+      {
+        "text": "Three three three.",
+        "index": 1,
+        "tokens": 4,
+        "start": 14,
+        "end": 32
+      },
+      {
+        "text": "Four four four four.",
+        "index": 2,
+        "tokens": 5,
+        "start": 33,
+        "end": 53
+      }
+    ]
+  }
+]

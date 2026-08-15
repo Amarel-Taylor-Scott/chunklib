@@ -1,0 +1,16 @@
+[
+  {
+    "inputs": {
+      "text": "Retrieval quality depends on chunk boundaries. A chunk that splits a sentence in half embeds poorly and retrieves worse.\n\nToken budgets matter too. Most embedding models truncate silently past their context window, so oversized chunks lose their tails.\n\nOverlap is the usual mitigation. Repeating a little trailing context at the start of the next chunk keeps straddling facts findable.\n\nFinally, code is not prose. Splitting a function across two chunks leaves neither half meaningful, so structural boundaries win there."
+    },
+    "parameters": {},
+    "expect": 130
+  },
+  {
+    "inputs": {
+      "text": "hi"
+    },
+    "parameters": {},
+    "expect": 1
+  }
+]

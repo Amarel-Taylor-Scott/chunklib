@@ -1,0 +1,65 @@
+[
+  {
+    "inputs": {
+      "src": "import math\n\nTAU = 2 * math.pi\n\ndef area(r):\n    \"\"\"Circle area.\"\"\"\n    return math.pi * r * r\n\ndef circumference(r):\n    \"\"\"Circle circumference.\"\"\"\n    return TAU * r\n\nclass Circle:\n    def __init__(self, r):\n        self.r = r\n\n    def scaled(self, f):\n        return Circle(self.r * f)\n"
+    },
+    "parameters": {
+      "max_tokens": 30
+    },
+    "expect": [
+      {
+        "text": "import math\n\nTAU = 2 * math.pi\n\ndef area(r):\n    \"\"\"Circle area.\"\"\"\n    return math.pi * r * r\n",
+        "index": 0,
+        "tokens": 23,
+        "start": 0,
+        "end": 95
+      },
+      {
+        "text": "\ndef circumference(r):\n    \"\"\"Circle circumference.\"\"\"\n    return TAU * r\n",
+        "index": 1,
+        "tokens": 18,
+        "start": 95,
+        "end": 169
+      },
+      {
+        "text": "\nclass Circle:\n    def __init__(self, r):\n        self.r = r\n\n    def scaled(self, f):\n        return Circle(self.r * f)\n",
+        "index": 2,
+        "tokens": 30,
+        "start": 169,
+        "end": 290
+      }
+    ]
+  },
+  {
+    "inputs": {
+      "src": "line one\nline two\nline three\nline four\n"
+    },
+    "parameters": {
+      "lang": "text",
+      "max_tokens": 4
+    },
+    "expect": [
+      {
+        "text": "line one\nline two\n",
+        "index": 0,
+        "tokens": 4,
+        "start": 0,
+        "end": 18
+      },
+      {
+        "text": "line three\n",
+        "index": 1,
+        "tokens": 2,
+        "start": 18,
+        "end": 29
+      },
+      {
+        "text": "line four\n",
+        "index": 2,
+        "tokens": 2,
+        "start": 29,
+        "end": 39
+      }
+    ]
+  }
+]

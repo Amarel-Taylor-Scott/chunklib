@@ -1,0 +1,48 @@
+[
+  {
+    "inputs": {
+      "md": "# Deployment guide\n\nThis guide covers rollout and rollback.\n\n## Rollout\n\nShip to the canary fleet first, watch error rates for ten minutes, then promote to the full fleet.\n\n## Rollback\n\nRevert the release tag and redeploy; state migrations must be rolled back with the paired down-migration.\n"
+    },
+    "parameters": {
+      "max_tokens": 40
+    },
+    "expect": [
+      {
+        "text": "# Deployment guide\n\nThis guide covers rollout and rollback.\n\n",
+        "index": 0,
+        "tokens": 15,
+        "start": 0,
+        "end": 61
+      },
+      {
+        "text": "## Rollout\n\nShip to the canary fleet first, watch error rates for ten minutes, then promote to the full fleet.\n\n",
+        "index": 1,
+        "tokens": 28,
+        "start": 61,
+        "end": 173
+      },
+      {
+        "text": "## Rollback\n\nRevert the release tag and redeploy; state migrations must be rolled back with the paired down-migration.\n",
+        "index": 2,
+        "tokens": 29,
+        "start": 173,
+        "end": 292
+      }
+    ]
+  },
+  {
+    "inputs": {
+      "md": "# Deployment guide\n\nThis guide covers rollout and rollback.\n\n## Rollout\n\nShip to the canary fleet first, watch error rates for ten minutes, then promote to the full fleet.\n\n## Rollback\n\nRevert the release tag and redeploy; state migrations must be rolled back with the paired down-migration.\n"
+    },
+    "parameters": {},
+    "expect": [
+      {
+        "text": "# Deployment guide\n\nThis guide covers rollout and rollback.\n\n## Rollout\n\nShip to the canary fleet first, watch error rates for ten minutes, then promote to the full fleet.\n\n## Rollback\n\nRevert the release tag and redeploy; state migrations must be rolled back with the paired down-migration.\n",
+        "index": 0,
+        "tokens": 73,
+        "start": 0,
+        "end": 292
+      }
+    ]
+  }
+]
